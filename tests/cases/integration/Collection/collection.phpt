@@ -143,6 +143,41 @@ class CollectionTest extends DataTestCase
 	}
 
 
+	public function testOrderingSortDirection(): void
+	{
+		$ids = $this
+			->orm
+			->books
+			->findAll()
+			->orderBy('author->id', \SortDirection::Descending)
+			->orderBy('title', \SortDirection::Ascending)
+			->fetchPairs(null, 'id');
+		Assert::same([3, 4, 1, 2], $ids);
+
+		$ids = $this
+			->orm
+			->books
+			->findAll()
+			->orderBy([
+				'author->id' => \SortDirection::Descending,
+				'title' => \SortDirection::Descending,
+			])
+			->fetchPairs(null, 'id');
+		Assert::same([4, 3, 2, 1], $ids);
+
+		$ids = $this
+			->orm
+			->books
+			->findAll()
+			->orderBy([
+				'author->id' => \SortDirection::Ascending,
+				'title' => ICollection::DESC,
+			])
+			->fetchPairs(null, 'id');
+		Assert::same([2, 1, 4, 3], $ids);
+	}
+
+
 	public function testOrderingWithOptionalProperty(): void
 	{
 		$bookIds = $this

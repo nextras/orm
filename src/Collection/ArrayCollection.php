@@ -43,7 +43,7 @@ class ArrayCollection implements ICollection, MemoryCollection
 	/** @var array<Closure(E): ArrayExpressionResult> */
 	protected array $collectionFilter = [];
 
-	/** @var list<array{mixed, string}> */
+	/** @var list<array{mixed, string|\SortDirection}> */
 	protected array $collectionSorter = [];
 
 	/** @var array{int, int|null}|null */
@@ -109,7 +109,7 @@ class ArrayCollection implements ICollection, MemoryCollection
 
 
 	#[\NoDiscard('Method returns a new collection instance, the original collection is not modified.')]
-	public function orderBy($expression, string $direction = self::ASC): ICollection
+	public function orderBy($expression, string|\SortDirection $direction = self::ASC): ICollection
 	{
 		$collection = clone $this;
 		if (is_array($expression) && !isset($expression[0])) {

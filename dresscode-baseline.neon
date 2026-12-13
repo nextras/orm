@@ -131,11 +131,6 @@ files:
 			message: The constant `AND` must be written in PascalCase.
 			fingerprint: '843f36d3b8b3b6ff'
 
-		-
-			decision: file.longLines
-			message: 'The line is 172 characters long, more than 140.'
-			fingerprint: '69840d8977d7e422'
-
 	src/Entity/AbstractEntity.php:
 		-
 			decision: naming.abstractClassAffix

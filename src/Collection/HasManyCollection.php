@@ -98,7 +98,7 @@ class HasManyCollection implements ICollection
 
 
 	#[\NoDiscard('Method returns a new collection instance, the original collection is not modified.')]
-	public function orderBy($expression, string $direction = self::ASC): ICollection
+	public function orderBy($expression, string|\SortDirection $direction = self::ASC): ICollection
 	{
 		$collection = clone $this;
 		$collection->storageCollection = $this->storageCollection->orderBy($expression, $direction);

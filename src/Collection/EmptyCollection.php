@@ -56,7 +56,7 @@ final class EmptyCollection implements ICollection, MemoryCollection
 
 
 	#[\NoDiscard('Method returns a new collection instance, the original collection is not modified.')]
-	public function orderBy($expression, string $direction = self::ASC): ICollection
+	public function orderBy($expression, string|\SortDirection $direction = self::ASC): ICollection
 	{
 		return clone $this;
 	}

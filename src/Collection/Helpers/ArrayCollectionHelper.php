@@ -52,15 +52,19 @@ class ArrayCollectionHelper
 		$parsedExpressions = [];
 		$fetchPropertyFunction = $this->repository->getCollectionFunction(FetchPropertyFunction::class);
 		foreach ($expressions as $expression) {
+			$ordering = $expression[1];
+			if ($ordering instanceof \SortDirection) {
+				$ordering = $ordering === \SortDirection::Ascending ? ICollection::ASC : ICollection::DESC;
+			}
 			if (is_array($expression[0])) {
 				if (!isset($expression[0][0])) {
 					throw new InvalidArgumentException();
 				}
 				$function = array_shift($expression[0]);
 				$collectionFunction = $this->repository->getCollectionFunction($function);
-				$parsedExpressions[] = [$collectionFunction, $expression[1], $expression[0]];
+				$parsedExpressions[] = [$collectionFunction, $ordering, $expression[0]];
 			} else {
-				$parsedExpressions[] = [$fetchPropertyFunction, $expression[1], [$expression[0]]];
+				$parsedExpressions[] = [$fetchPropertyFunction, $ordering, [$expression[0]]];
 			}
 		}
 

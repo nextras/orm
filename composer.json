@@ -44,7 +44,11 @@
 		"phpstan/phpstan-strict-rules": "2.0.12",
 		"nextras/multi-query-parser": "~2.0",
 		"nextras/orm-phpstan": "^2.0.0",
-		"tracy/tracy": "~2.3"
+		"tracy/tracy": "~2.3",
+		"symfony/polyfill-php86": "^1.44"
+	},
+	"suggest": {
+		"symfony/polyfill-php86": "Provides the SortDirection enum on PHP < 8.6."
 	},
 	"autoload": {
 		"psr-4": {

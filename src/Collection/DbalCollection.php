@@ -128,11 +128,11 @@ class DbalCollection implements ICollection
 
 
 	#[\NoDiscard('Method returns a new collection instance, the original collection is not modified.')]
-	public function orderBy($expression, string $direction = ICollection::ASC): ICollection
+	public function orderBy($expression, string|\SortDirection $direction = ICollection::ASC): ICollection
 	{
 		$collection = clone $this;
 		if (is_array($expression) && !isset($expression[0])) {
-			/** @var array<string, string> $expression */
+			/** @var array<string, string|\SortDirection> $expression */
 			$expression = $expression; // no-op for PHPStan
 
 			foreach ($expression as $subExpression => $subDirection) {
@@ -394,7 +394,7 @@ class DbalCollection implements ICollection
 	/**
 	 * @param array<mixed>|string $expression
 	 */
-	private function addOrderByExpression(string|array $expression, string $direction): void
+	private function addOrderByExpression(string|array $expression, string|\SortDirection $direction): void
 	{
 		$expressionResult = $this->getHelper()->processExpression($this->queryBuilder, $expression, null);
 		$this->applyExpressionJoins($expressionResult);
