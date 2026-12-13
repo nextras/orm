@@ -160,6 +160,21 @@ class RelationshipsHasManyCollectionTest extends DataTestCase
 	}
 
 
+	public function testOrderBySortDirection(): void
+	{
+		$book = $this->createBook();
+		$this->books->add($book);
+
+		$collection = $this->books->toCollection()->resetOrderBy()->orderBy('title', \SortDirection::Descending);
+		Assert::type(HasManyCollection::class, $collection);
+		Assert::same([$book->title, 'Book 2', 'Book 1'], $collection->fetchPairs(null, 'title'));
+
+		$collection = $this->books->toCollection()->resetOrderBy()->orderBy(['title' => \SortDirection::Ascending]);
+		Assert::type(HasManyCollection::class, $collection);
+		Assert::same(['Book 1', 'Book 2', $book->title], $collection->fetchPairs(null, 'title'));
+	}
+
+
 	private function createBook(): Book
 	{
 		static $id = 0;

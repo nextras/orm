@@ -80,6 +80,12 @@ $orm->books->findAll()->orderBy('title'); // ORDER BY title ASC
 $orm->books->findAll()->orderBy('title', ICollection::DESC); // ORDER BY title DESC
 ```
 
+Instead of the `ICollection::ASC` and `ICollection::DESC` constants, you may pass PHP's native [`SortDirection`](https://wiki.php.net/rfc/sort_direction_enum) enum: `SortDirection::Ascending` is the same as `ICollection::ASC`, `SortDirection::Descending` is the same as `ICollection::DESC`. The enum is accepted wherever a sorting direction is, including the array form of `orderBy()`. It is built into PHP 8.6; on older PHP versions, install the `symfony/polyfill-php86` package to get it. The enum cannot express null placement, use the `ICollection` constants for that.
+
+```php
+$orm->books->findAll()->orderBy('title', SortDirection::Descending); // ORDER BY title DESC
+```
+
 The `orderBy` method also accepts a property expression. See [aggregation in the collection filtering chapter](collection-filtering#toc-aggregation).
 
 ```php

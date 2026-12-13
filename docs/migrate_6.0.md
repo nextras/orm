@@ -46,7 +46,16 @@
   - `SimpleModelFactory::__construct()` gained a trailing `array $extensions = []` parameter (`list<Extension>`).
   - `SimpleRepositoryLoader::__construct()` gained a second `array $entityClassNameToClassNameMap = []` parameter (map of entity class name → managing repository class name), needed for `getRepositoryClassNameForEntity()`.
 
+- **`ICollection::orderBy()` accepts `SortDirection`** - the `$direction` parameter type was widened from `string` to `string|\SortDirection`. If you maintain a **custom `ICollection` implementation**, override `orderBy()` in a collection subclass, or override `DbalQueryBuilderHelper::processOrderDirection()`, widen the parameter type accordingly (it works on PHP < 8.6 even without the polyfill). Calling code is not affected.
+
 ### New Features
+
+- **PHP 8.6 `SortDirection` enum** - `ICollection::orderBy()` accepts PHP's native `SortDirection` enum as a sorting direction, both as the second argument and as a value in the array form. `SortDirection::Ascending` is the same as `ICollection::ASC`, `SortDirection::Descending` is the same as `ICollection::DESC`; the `ICollection` constants stay supported and are still needed for explicit null placement. On PHP 8.1–8.5, install `symfony/polyfill-php86` to use the enum.
+
+  ```php
+  $books = $orm->books->findAll()->orderBy('title', SortDirection::Descending);
+  $books = $orm->books->findAll()->orderBy(['author->name' => SortDirection::Ascending, 'title' => ICollection::DESC_NULLS_LAST]);
+  ```
 
 - **Virtual entity properties with PHP 8.4 hooks** - mark a public virtual property with `#[Nextras\Orm\Entity\VirtualEntityProperty]` to register it in Orm metadata without duplicating its type in PHPDoc. It supports entity value access and array export, and is excluded from persistence. Unmarked hooks are not registered. See [entity properties](entity#virtual).
 

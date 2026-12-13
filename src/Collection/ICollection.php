@@ -128,6 +128,7 @@ interface ICollection extends IteratorAggregate, Countable
 	 * Explicit column:
 	 * <code>
 	 * orderBy('property', ICollection::ASC)
+	 * orderBy('property', SortDirection::Descending)
 	 * </code>
 	 *
 	 * Explicit columns with their ordering:
@@ -145,12 +146,13 @@ interface ICollection extends IteratorAggregate, Countable
 	 *      ICollection::DESC
 	 * )
 	 * </code>
-	 * @param string|array<string, string>|list<mixed> $expression property name or property path expression (property->property) or "collection function" array expression.
-	 * @param string $direction the sorting direction self::ASC or self::DESC, etc.
+	 * @param string|array<string, string|\SortDirection>|list<mixed> $expression property name or property path expression
+	 *        (property->property) or "collection function" array expression.
+	 * @param string|\SortDirection $direction the sorting direction self::ASC or self::DESC, etc., or SortDirection enum case
 	 * @return static
 	 */
 	#[\NoDiscard('Method returns a new collection instance, the original collection is not modified.')]
-	public function orderBy($expression, string $direction = self::ASC): ICollection;
+	public function orderBy($expression, string|\SortDirection $direction = self::ASC): ICollection;
 
 	/**
 	 * Resets collection ordering.

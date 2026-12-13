@@ -89,8 +89,11 @@ class DbalQueryBuilderHelper
 	/**
 	 * @return list<mixed>
 	 */
-	public function processOrderDirection(DbalExpressionResult $expression, string $direction): array
+	public function processOrderDirection(DbalExpressionResult $expression, string|\SortDirection $direction): array
 	{
+		if ($direction instanceof \SortDirection) {
+			$direction = $direction === \SortDirection::Ascending ? ICollection::ASC : ICollection::DESC;
+		}
 		if ($expression->expression !== null) {
 			$args = $expression->getArgsForExpansion();
 		} else {

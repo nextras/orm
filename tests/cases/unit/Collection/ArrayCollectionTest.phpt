@@ -117,6 +117,18 @@ class ArrayCollectionTest extends TestCase
 			[$authors[1], $authors[2], $authors[0]],
 			iterator_to_array($collection->orderBy(['age' => ICollection::DESC, 'name' => ICollection::DESC])),
 		);
+		Assert::same(
+			[$authors[1], $authors[0], $authors[2]],
+			iterator_to_array($collection->orderBy('name', \SortDirection::Descending)),
+		);
+		Assert::same(
+			[$authors[2], $authors[1], $authors[0]],
+			iterator_to_array($collection->orderBy(['age' => \SortDirection::Descending, 'name' => \SortDirection::Ascending])),
+		);
+		Assert::same(
+			[$authors[1], $authors[2], $authors[0]],
+			iterator_to_array($collection->orderBy(['age' => \SortDirection::Descending, 'name' => ICollection::DESC])),
+		);
 	}
 
 
